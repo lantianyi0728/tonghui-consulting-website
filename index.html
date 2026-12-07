@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>同辉顾问 · 助力企业经营进化，成就 AI 时代先锋</title>
+  <meta name="description" content="同辉顾问是一家新锐的 AI 原生咨询服务机构，以研究-培训-咨询的闭环业务体系，助力企业 AI 转型成功。">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <script>window.PAGE_KEY = 'home';</script>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <div class="hero-eyebrow">AI 原生咨询服务机构</div>
+        <h1>企业 AI 落地，<br>到底该<span class="accent">从何开始</span>？</h1>
+        <p class="hero-lead">同辉顾问以「研究 - 培训 - 咨询」的闭环业务体系，培养 AI 时代的 X 型人才，助力企业通过前瞻规划、业务升级、流程再造、组织变革实现 AI 转型成功。</p>
+        <div class="hero-actions">
+          <a href="training.html" class="btn btn-primary">探索培训业务 →</a>
+          <a href="consulting.html" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)">了解咨询服务</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <img src="assets/img/hero-geometry.png" alt="同辉顾问品牌视觉">
+        <div class="float-stat"><b>200+</b><span>知名企业信赖之选</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数据带 -->
+  <section class="stats-band">
+    <div class="container stats-grid" id="statsGrid"></div>
+  </section>
+
+  <!-- 研究-培训-咨询 三卡片 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Our Business</span>
+        <h2>研究 · 培训 · 咨询 三位一体</h2>
+        <p>以 AI 研究为驱动，沉淀原创方法论，打造 X 型复合型人才成长路径与 S-BOT 企业经营进化系统</p>
+      </div>
+      <div class="highlight-grid" id="highlightGrid"></div>
+    </div>
+  </section>
+
+  <!-- 图文 + 横向合集板块（4个，箭头翻页，16:9） -->
+  <section class="section bg-warm">
+    <div class="container" id="featureRows"></div>
+  </section>
+
+  <!-- 客户 Logo 墙 -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Our Clients</span>
+        <h2>携手行业先锋，共创 AI 时代</h2>
+        <p>已服务联想、ZIPPO、中国信通院、华润万家等 200+ 家知名企业</p>
+      </div>
+      <div class="logo-wall home-wall reveal" id="homeLogoWall"></div>
+      <div style="text-align:center;margin-top:34px"><a href="cases.html" class="btn btn-outline">查看全部客户案例 →</a></div>
+    </div>
+  </section>
+
+  <!-- 合作说明模块（复用于联系我们） -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="partner-note reveal">
+        <div>
+          <h3>生态合作 · 共建 AI 人才与企业落地服务体系</h3>
+          <p>面向培训机构、高校与技术服务伙伴开放生态合作。合作咨询邮箱：eco@th-consult.cn</p>
+        </div>
+        <a href="contact.html" class="btn btn-primary">成为合作伙伴</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行动号召（全站统一样式） -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h3>准备好开启企业的 AI 进化之旅了吗？</h3>
+          <p>从 AI 通识到落地转型，我们愿与您一同规划适合企业现状的 AI 进化路径。</p>
+        </div>
+        <a href="contact.html" class="btn btn-navy">联系我们 →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // 数据带
+    const stats = [
+      { num: '2024', unit: '年', label: '成立，AI 原生咨询先行者' },
+      { num: '200', unit: '+', label: '知名企业服务经验' },
+      { num: '10', unit: '余项', label: '原创 AI 落地方法论' },
+      { num: '7', unit: '本', label: 'AI 领域畅销书出版' }
+    ];
+    document.getElementById('statsGrid').innerHTML = stats.map((s, i) => `
+      <div class="stat-item reveal" style="transition-delay:${i * .08}s">
+        <div class="stat-num">${s.num}<i>${s.unit}</i></div>
+        <div class="stat-label">${s.label}</div>
+      </div>`).join('');
+
+    // 亮点卡片
+    document.getElementById('highlightGrid').innerHTML = HIGHLIGHTS.map((h, i) => `
+      <div class="highlight-card reveal" style="transition-delay:${i * .1}s">
+        <div class="highlight-icon" style="background:var(--${h.color})">${h.icon}</div>
+        <h3>${h.title}</h3>
+        <p>${h.desc}</p>
+      </div>`).join('');
+
+    // 四大图文横滑板块（图片区统一 16:9，箭头翻页）
+    const features = [
+      { eyebrow: 'AICX 智库', title: '从标准到实践，构建 AI 应用研究高地', desc: 'AICX 是同辉顾问旗下知名智库品牌，形成标准与专题报告、书籍出版、原创方法论和 AI 工具平台四项研究板块，致力于成为兼具创新与实战的 AI 应用研究智库。', link: 'thinktank.html', slides: [['标准与专题报告', '参与多项 AI 人才能力标准制定'], ['AICX 图书', '两年出版 7 本 AI 领域畅销书'], ['原创方法论', '十余个原创 AI 落地方法论']], color: 'navy' },
+      { eyebrow: '培训业务', title: '培养 AI 时代的 X 型复合型人才', desc: '打通从 AI 通识、思维、技能到落地转型的全路径，通过 AICX 进化营年度会员、线上专业课、入企培训、工作坊与公开课，让 AI 真正用进业务里。', link: 'training.html', slides: [['365 年度会员', '系统进化的陪伴式成长'], ['线上专业课', '三大系列精品大课'], ['入企培训', '带着真实业务问题共创']], color: 'orange' },
+      { eyebrow: '咨询业务', title: 'S-BOT 超级经营进化系统', desc: 'AI 转型的本质是企业经营系统的重构。S-BOT 包含 ANE 战略、SPA 业务、FDP 人才、CSR 组织四大系统，全程陪伴企业重塑 AI 时代核心竞争力。', link: 'consulting.html', slides: [['ANE 战略系统', '绘制企业 AI 战略蓝图'], ['SPA 业务系统', '场景 · 流程 · 项目重构'], ['FDP 人才系统', '打造 X 型人才梯队']], color: 'green' },
+      { eyebrow: '客户案例', title: '与 200+ 企业共同验证的落地经验', desc: '从之宝中国、云湖咨询到广东机场集团、中国石油，我们在真实项目中沉淀 AI 落地的最佳实践，让方法论经得起业务检验。', link: 'cases.html', slides: [['咨询案例', '全系统流程再造与 AI 应用'], ['培训案例', '企业 / 高校双轮驱动'], ['客户名录', '200+ 企业信赖之选']], color: 'navy' }
+    ];
+    document.getElementById('featureRows').innerHTML = features.map((f, i) => `
+      <div class="feature-row ${i % 2 ? 'reverse' : ''} reveal">
+        <div class="feature-text">
+          <span class="section-eyebrow">${f.eyebrow}</span>
+          <h3>${f.title}</h3>
+          <p>${f.desc}</p>
+          <a href="${f.link}" class="feature-link">了解更多 →</a>
+        </div>
+        <div class="slider" data-slider data-auto="${i === 0 ? 1 : 0}">
+          <div class="slider-viewport">
+            <div class="slider-track">
+              ${f.slides.map(s => `<div class="slide" style="${gradientFor(s[0], f.color)}"><div class="slide-content"><b>${s[0]}</b><span>${s[1]}</span></div></div>`).join('')}
+            </div>
+          </div>
+          <button class="slider-btn slider-prev" aria-label="上一张">‹</button>
+          <button class="slider-btn slider-next" aria-label="下一张">›</button>
+          <div class="slider-dots">${f.slides.map((_, j) => `<span class="slider-dot ${j === 0 ? 'active' : ''}"></span>`).join('')}</div>
+        </div>
+      </div>`).join('');
+
+    // 首页 Logo 墙（与客户名录统一样式，仅尺寸更大）
+    document.getElementById('homeLogoWall').innerHTML = CASES['客户名录'].slice(0, 12).map(n => `
+      <div class="logo-cell"><span class="logo-txt">${n}</span></div>`).join('');
+  </script>
+</body>
+</html>

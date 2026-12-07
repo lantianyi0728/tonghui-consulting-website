@@ -1,0 +1,9 @@
+.workbuddy/
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+
+# 课程原始资料（非网站代码，不上传公开仓库）
+*.docx
+附件/

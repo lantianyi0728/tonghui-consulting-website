@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>关于我们 · 同辉顾问</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <script>window.PAGE_KEY = 'about';</script>
+
+  <section class="page-banner">
+    <div class="banner-deco"></div>
+    <div class="container">
+      <div class="banner-crumb"><a href="index.html">首页</a> / 关于我们</div>
+      <h1>关于我们</h1>
+      <p>一家新锐的 AI 原生咨询服务机构，成立于 2024 年 3 月</p>
+    </div>
+  </section>
+
+  <!-- 同辉简介 -->
+  <section class="section">
+    <div class="container about-intro">
+      <div class="about-img reveal" style="${''}">同辉</div>
+      <div class="reveal">
+        <span class="section-eyebrow">About Us</span>
+        <h3>同辉顾问</h3>
+        <p>同辉顾问是一家新锐的 AI 原生咨询服务机构，成立于 2024 年 3 月，由来自国内顶尖管理咨询机构的高管组成。我们以「研究 - 培训 - 咨询」的闭环业务体系，致力于培养 AI 时代的 X 型人才，助力企业通过前瞻规划、业务升级、流程再造、组织变革等实现 AI 转型成功。</p>
+        <p>多部 AI 人才标准制定者、企业 AI 转型人才培养领航者、领先的 AI 落地方法论创造者、最懂经营管理的 AI 落地破局者——这是我们持续深耕的方向。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px">
+          <span class="tag navy">多部 AI 人才标准制定者</span>
+          <span class="tag">企业 AI 人才培养领航者</span>
+          <span class="tag green">AI 落地方法论创造者</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 创始团队 -->
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">Our Team</span>
+        <h2>创始团队</h2>
+        <p>来自国内顶尖管理咨询机构的核心团队，兼具战略洞察与落地实战经验</p>
+      </div>
+      <div class="team-grid" id="teamGrid"></div>
+    </div>
+  </section>
+
+  <!-- 发展大事记（左右箭头滑动） -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head left reveal">
+        <span class="section-eyebrow">Milestones</span>
+        <h2>发展大事记</h2>
+      </div>
+      <div class="timeline-box reveal">
+        <button class="cs-prev" onclick="slideTimeline(-1)" aria-label="向左">‹</button>
+        <div class="timeline-track" id="timelineTrack"></div>
+        <button class="cs-next" onclick="slideTimeline(1)" aria-label="向右">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI 原生实践 -->
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-eyebrow">AI Practice</span>
+        <h2>AI 原生实践</h2>
+        <p>把 AI 用进业务里——来自咨询一线的真实实践场景</p>
+      </div>
+      <div class="practice-grid" id="practiceGrid"></div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h3>想与我们的团队交流？</h3>
+          <p>无论是合作咨询、人才共育还是生态共建，我们都期待与您对话。</p>
+        </div>
+        <a href="contact.html" class="btn btn-navy">联系我们 →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    // 简介视觉
+    document.querySelector('.about-img').style.cssText = gradientFor('tonghui', 'navy');
+
+    // 创始团队
+    document.getElementById('teamGrid').innerHTML = TEAM.map((m, i) => `
+      <div class="team-card reveal" style="transition-delay:${i * .08}s" onclick="showTeam(${i})">
+        <img src="${m.img}" alt="${m.name}">
+        <div class="team-body">
+          <div class="team-tags">${m.tags.slice(0, 3).map(t => `<span class="tag green">${t}</span>`).join('')}</div>
+          <h4>${m.name}</h4>
+          <div class="role">${m.title} · ${m.tag}</div>
+          <p>${m.desc}</p>
+        </div>
+      </div>`).join('');
+
+    // 发展大事记
+    document.getElementById('timelineTrack').innerHTML = MILESTONES.map((m, i) => `
+      <div class="tl-card reveal" style="transition-delay:${i * .05}s">
+        <div class="tl-icon">${m.icon}</div>
+        <div class="tl-date"><b>${m.year}</b><span>.${m.month}</span></div>
+        <h4>${m.title}</h4>
+        <p>${m.desc}</p>
+      </div>`).join('');
+    function slideTimeline(dir) {
+      document.getElementById('timelineTrack').scrollBy({ left: dir * 300, behavior: 'smooth' });
+    }
+
+    // AI 原生实践
+    document.getElementById('practiceGrid').innerHTML = PRACTICES.map((p, i) => `
+      <div class="practice-card reveal" style="transition-delay:${i * .05}s" onclick="showPractice(${i})">
+        <div class="num">PRACTICE 0${i + 1}</div>
+        <h4>${p.title}</h4>
+        <p>${p.desc}</p>
+      </div>`).join('');
+
+    function showTeam(i) {
+      const m = TEAM[i];
+      openModal(`<div class="modal-hero"><span class="tag green">${m.tag}</span><h2>${m.name} · ${m.title}</h2></div>
+        <div class="modal-body"><p>${m.desc}</p>
+        <p><b>专长行业领域：</b>${m.tags.join('、')}</p></div>`);
+    }
+    function showPractice(i) {
+      const p = PRACTICES[i];
+      openModal(`<div class="modal-hero"><span class="tag">AI 原生实践 0${i + 1}</span><h2>${p.title}</h2></div>
+        <div class="modal-body"><p>${p.desc}</p>
+        <p>该实践源自同辉顾问服务企业客户的真实咨询项目，已沉淀为可复用的方法论与工具，帮助企业在具体业务场景中实现 AI 价值落地。</p></div>`);
+    }
+    initReveal();
+  </script>
+</body>
+</html>

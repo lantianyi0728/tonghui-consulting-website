@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>咨询业务 · 同辉顾问</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <script>window.PAGE_KEY = 'consulting';</script>
+
+  <section class="page-banner">
+    <div class="banner-deco"></div>
+    <div class="container">
+      <div class="banner-crumb"><a href="index.html">首页</a> / 咨询业务</div>
+      <h1>咨询业务</h1>
+      <p>AI 转型的本质是企业经营系统的重构——S-BOT 全栈经营进化系统，陪伴企业从战略到落地</p>
+    </div>
+  </section>
+
+  <section class="channel-layout container">
+    <aside class="channel-side">
+      <h3>栏目导航</h3>
+      <div id="sideNav"></div>
+    </aside>
+    <div class="channel-content" id="content"></div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <h3>为您的企业定制 AI 转型路径</h3>
+          <p>不同企业的 AI 化阶段不同，我们以咨询、培训、FDE 等多元交付方式提供量身定制的产品与服务。</p>
+        </div>
+        <a href="contact.html" class="btn btn-navy">预约咨询 →</a>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script>
+    const cats = ['咨询产品', '原创方法论', 'AI产品与工具'];
+    let current = cats[0];
+    document.getElementById('sideNav').innerHTML = cats.map(c =>
+      `<a href="javascript:void(0)" class="${c === current ? 'active' : ''}" onclick="switchCat('${c}')">${c}</a>`).join('');
+
+    function render() {
+      document.querySelectorAll('#sideNav a').forEach(a => a.classList.toggle('active', a.textContent === current));
+      const box = document.getElementById('content');
+      if (current === '咨询产品') {
+        box.innerHTML = `
+          <div class="channel-head"><div><h2>咨询产品</h2><p>按工作 AI 化、业务 AI 化、企业 AI 化三阶段，提供量身定制的咨询产品及服务</p></div></div>
+          ${PRODUCTS.map((g, gi) => `
+            <div class="stage-block reveal">
+              <div class="stage-head"><h3>${g.stage}</h3><span>${g.subtitle}</span></div>
+              <div class="stage-fit">适用企业：${g.fit}</div>
+              ${g.items.map((it, ii) => `
+                <div class="product-row" onclick="showProduct(${gi}, ${ii})">
+                  <div class="p-title">${it.title}</div>
+                  <div class="p-desc">${it.desc}</div>
+                  <span class="tag navy p-form">${it.form}</span>
+                </div>`).join('')}
+            </div>`).join('')}`;
+      } else if (current === '原创方法论') {
+        box.innerHTML = `
+          <div class="channel-head"><div><h2>原创方法论</h2><p>拥有 X 型人才、S-BOT 超级经营进化系统等十余个原创 AI 落地方法论</p></div></div>
+          <div class="method-hero reveal">
+            <div class="m-icon">S</div>
+            <div><h3>S-BOT 超级经营进化体系</h3>
+              <p>AI 转型的本质是企业经营系统的重构。S-BOT 是为企业专门打造的从 AI 战略到 AI 落地的全栈经营进化系统，包含 ANE 战略系统、SPA 业务系统、FDP 人才系统、CSR 组织系统四大模块，通过对企业四大系统的全面重构，全程陪伴企业共同重塑 AI 时代的核心竞争力。</p>
+              <button class="btn btn-primary btn-sm" style="margin-top:16px" onclick="showSbot()">查看体系详情 →</button>
+            </div>
+          </div>
+          <div class="method-grid">${METHODS.map((m, i) => `
+            <div class="method-card reveal" style="transition-delay:${i * .05}s" onclick="showMethod(${i})">
+              <div class="mi">${m.icon}</div><h4>${m.title}</h4><p>${m.desc}</p>
+            </div>`).join('')}</div>
+          <h3 style="font-size:20px;margin:10px 0 16px">其他原创咨询方法</h3>
+          <div class="cardscroll-box reveal">
+            <button class="cs-prev" aria-label="向左">‹</button>
+            <div class="cardscroll-track" data-cardscroll>
+              ${METHODS.map((m, i) => `
+                <div class="cs-item method-card"><div class="mi">${m.icon}</div><h4>${m.title}</h4><p>${m.desc}</p></div>`).join('')}
+            </div>
+            <button class="cs-next" aria-label="向右">›</button>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <div class="channel-head"><div><h2>AI 产品与工具</h2><p>代理的 AI 办公产品、AI 应用开发平台与技术合作伙伴、同辉自有 AI 工具平台</p></div></div>
+          ${Object.entries(TOOLS).map(([group, items], gi) => `
+            <div class="tool-group reveal">
+              <h3>${group}</h3>
+              <div class="tool-grid">${items.map((t, i) => `
+                <div class="tool-card" onclick="showTool('${group}', ${i})">
+                  <h4>${t.name}</h4><p>${t.desc}</p>
+                </div>`).join('')}</div>
+            </div>`).join('')}`;
+      }
+      initReveal(); initCardScroller();
+    }
+    function switchCat(c) { current = c; render(); window.scrollTo({ top: 240, behavior: 'smooth' }); }
+
+    function showProduct(gi, ii) {
+      const g = PRODUCTS[gi], it = g.items[ii];
+      openModal(`<div class="modal-hero"><span class="tag navy">${g.stage}</span><h2>${it.title}</h2>
+        <div class="modal-meta">服务形式：${it.form}</div></div>
+        <div class="modal-body"><div class="modal-cover" style="${gradientFor(it.title, 'navy')}">${it.title[0]}</div>
+        <p>${it.desc}</p><p><b>适用企业：</b>${g.fit}</p></div>`);
+    }
+    function showSbot() {
+      openModal(`<div class="modal-hero"><span class="tag green">原创方法论</span><h2>S-BOT 超级经营进化体系</h2></div>
+        <div class="modal-body"><div class="modal-cover" style="${gradientFor('S-BOT', 'green')}">S-BOT</div>
+        <p>AI 转型的本质是企业经营系统的重构。S-BOT 是为企业专门打造的从 AI 战略到 AI 落地的全栈经营进化系统。</p>
+        <p><b>ANE 战略系统：</b>从 AI 驱动视角重构客户、市场、产品三个维度，绘制企业 AI 战略蓝图。</p>
+        <p><b>SPA 业务系统：</b>通过场景识别、流程重构、AI 项目，解决企业 AI 转型中最难的业务重构问题。</p>
+        <p><b>FDP 人才系统：</b>构建 X 型人才能力图谱，打造「3+3」团队能力培养体系与 OPT 合伙人模式。</p>
+        <p><b>CSR 组织系统：</b>以 AI 优先思维重塑组织文化，重构人机协作规则体系，打造 AI-Ready 原生组织。</p></div>`);
+    }
+    function showMethod(i) {
+      const m = METHODS[i];
+      openModal(`<div class="modal-hero"><span class="tag">原创方法论</span><h2>${m.title}</h2></div>
+        <div class="modal-body"><div class="modal-cover" style="${gradientFor(m.title, 'orange')}">${m.icon}</div>
+        <p>${m.desc}</p><p>该方法论由同辉顾问基于十余年跨行业咨询项目经验原创沉淀，已服务于 200+ 企业客户的 AI 转型实践。</p></div>`);
+    }
+    function showTool(group, i) {
+      const t = TOOLS[group][i];
+      openModal(`<div class="modal-hero"><span class="tag green">${group}</span><h2>${t.name}</h2></div>
+        <div class="modal-body"><div class="modal-cover" style="${gradientFor(t.name, 'green')}">${t.name[0]}</div>
+        <p>${t.desc}</p><p>如需了解该产品的采购、部署或集成方案，欢迎联系我们获取专业建议。</p></div>`);
+    }
+    render();
+  </script>
+</body>
+</html>
